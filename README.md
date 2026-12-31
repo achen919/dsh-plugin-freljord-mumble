@@ -45,7 +45,7 @@
 ![设置界面示意：两个概率滑杆、输入长度上限和风格提示开关](assets/usage-preview.png)
 
 1. **装上，确认是启用状态。**  
-   在 DSH 的“插件 → 添加插件”里选择这个源码目录即可；等发到 npm 和官方插件市场后，也可以直接 `dsh plugin add dsh-plugin-freljord-mumble`。
+   已发布到 [npm](https://www.npmjs.com/package/dsh-plugin-freljord-mumble)，在 DSH 里运行 `dsh plugin add dsh-plugin-freljord-mumble@0.3.0`；也可以在“插件 → 添加插件”里填包名。源码在 [GitHub](https://github.com/achen919/dsh-plugin-freljord-mumble)。
 2. **要调数值就进设置。**  
    打开 DSH 的 **设置 → 弗雷尔卓德小调**，或者从 **插件 → dsh-plugin-freljord-mumble** 的详情页进去。改完下一条消息就生效，右下角可以一键恢复默认值。
 3. **回去正常聊天。**  

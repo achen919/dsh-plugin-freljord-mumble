@@ -5,15 +5,17 @@
 
 ## 先说结论
 
-**可以按官方渠道投稿，但现在还不能说“已上架”。** 这个包已经满足技术方向上的几个硬条件：
+**已发布到 npm 和 GitHub，官方插件市场的收录 PR 尚未提交。** 当前状态（2026-12-31）：
 
 - 有真实可运行代码与测试，不是空壳；
 - `package.json` 已声明 `dsh.bundle.patch: "./cordis.patch.yml"`，同时有 `cordis.patch.yml`；
 - 包内有 `dsh.client` 设置界面，已有 `repository` 之外的常见清单字段（license、exports、icon、engines）。
 
-当前缺口是发布动作本身：**尚未创建公开 GitHub 仓库、没有 npm 发布记录、没有提交收录 PR**。本地 Git 仓库已经初始化并提交，`repository` 已按 GitHub 用户名 `achen919` 和仓库名 `dsh-plugin-freljord-mumble` 配好；接下来只差登录 GitHub 与 npm，然后推送、发布并向上游提 PR。
+- npm：`dsh-plugin-freljord-mumble@0.3.0` 已发布；`dist-tags.latest` 为 `0.3.0`，tarball SHA-1 为 `7d8c124ffebf69f9907db29285162915abf53ef4`。npm 页面：<https://www.npmjs.com/package/dsh-plugin-freljord-mumble>。
+- GitHub：公开仓库 <https://github.com/achen919/dsh-plugin-freljord-mumble>，`main` 已推送，topics 包含 `dsh-plugin`。
+- dsh-market / awesome-dsh-plugin：**尚未提交收录 PR**。仓库需创建满 1 天；创建于 2026-12-31 07:39 UTC 左右，因此北京时间 2027-01-01 15:39 之后才满足这一条。PR 合入前不要写“已被官方插件市场收录”。
 
-补充：2026-12-31 查询官方 npm registry 与 npmmirror 时 `dsh-plugin-freljord-mumble` 均返回 404，暂未见同名包；最终能否注册以实际 `npm publish` 时为准。
+发布记录：npm 启用通行密钥 2FA（`auth-and-writes`）后，在真实交互终端执行 `npm publish`，按提示在浏览器完成 Passkey 验证。首次发布时 npm 会先显示 `0.0.0-stage` 占位版本，约 1–2 分钟后 `0.3.0` 成为 `latest`；这是正常的暂存发布流程，不是发布失败。不要使用 `--otp`：新账号没有 TOTP 6 位码。
 
 ## 渠道关系
 
@@ -41,15 +43,15 @@ description:
 
 ## 发布前检查清单
 
-- [ ] 把 `dsh-plugin-freljord-mumble` 放进公开 GitHub 仓库（建议仓库名就叫 `dsh-plugin-freljord-mumble`）。
-- [ ] 在 `package.json` 加入与你仓库一致的 `repository`（以及可选 `homepage`/`bugs`/`author`）。npm 发布包的 `repository` 必须指向被收录的仓库，市场才能自动关联 npm 下载量。
-- [ ] 运行 `npm test`（当前 24 项全部通过）和 `npm pack --dry-run`，确认包里有 `lib/client.js` 等运行文件。
-- [ ] 把最新代码推到 GitHub，给仓库加 GitHub topic：`dsh-plugin`。
+- [x] 把 `dsh-plugin-freljord-mumble` 放进公开 GitHub 仓库。
+- [x] 在 `package.json` 加入与仓库一致的 `repository`、`homepage`、`bugs`、`author`。
+- [x] 运行 `npm test`（当前 24 项全部通过）和 `npm pack --dry-run`，确认包里有 `lib/client.js` 等运行文件。
+- [x] 把最新代码推到 GitHub，给仓库加 GitHub topic：`dsh-plugin`。
 - [ ] 仓库创建满 **1 天**后再投稿；这是官方 CI 的硬门槛（不是在我们这边能提前满足的）。
-- [ ] 可选但推荐：`npm publish` 发布到 npm。发布后核对 `registry.npmjs.org/dsh-plugin-freljord-mumble` 的 `dist-tags.latest` 等于你发布的版本，并实际下载 `dist.tarball` 确认可用；如果使用国内镜像，等待镜像同步后在干净 profile 里实测。
+- [x] `npm publish` 发布到 npm；核对 `dist-tags.latest=0.3.0`，实际下载 tarball 并核对 SHA-1。
 - [ ] **先在一个干净的 DSH profile 里实测安装**（例如 `dsh plugin --profile <测试profile> add dsh-plugin-freljord-mumble@0.3.0`，本地源则用目录路径）。安装后完全退出 DSH 再打开，确认插件启用、设置区可调、保存后下条消息生效。
 - [ ] 全新包发布后若安装到了旧版本/占位版本，显式带版本号安装；pnpm 默认可能暂时忽略发布未满 24 小时的版本，这是官方指南记录的行为。
-- [ ] Fork `awesome-dsh-plugin/awesome-dsh-plugin`，新增 `data/plugins/<owner>__<repo>.yml`，提 PR。
+- [ ] 待仓库创建满 1 天后：Fork `awesome-dsh-plugin/awesome-dsh-plugin`，新增 `data/plugins/achen919__dsh-plugin-freljord-mumble.yml`，提 PR。
 - [ ] PR 合并后再对外写“已被 xxx 收录/已上架市场”；dsh-market 的展示由上游目录同步，通常不会比 PR 合并更快。
 
 ## 上架后可选增强
