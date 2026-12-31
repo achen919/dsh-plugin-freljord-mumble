@@ -1,0 +1,66 @@
+{
+  "name": "dsh-plugin-freljord-mumble",
+  "version": "0.3.0",
+  "description": "Lets DeepSeek Harness drop an occasional nonsense Freljord catchphrase into a reply—or into the message you send.",
+  "type": "module",
+  "license": "MIT",
+  "icon": "icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "assets",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "author": "achen919",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/achen919/dsh-plugin-freljord-mumble.git"
+  },
+  "homepage": "https://github.com/achen919/dsh-plugin-freljord-mumble#readme",
+  "bugs": {
+    "url": "https://github.com/achen919/dsh-plugin-freljord-mumble/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "freljord",
+    "mumble",
+    "entertainment"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,9 @@
+# Local entertainment bundle. Its row is enabled by default.
+- insert:
+    - id: freljord-mumble
+      name: dsh-plugin-freljord-mumble
+      config:
+        inputChance: 0.25
+        outputChance: 0.4
+        stylePrompt: true
+        maxInputChars: 6000
