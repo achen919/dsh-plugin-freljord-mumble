@@ -11,9 +11,9 @@
 - `package.json` 已声明 `dsh.bundle.patch: "./cordis.patch.yml"`，同时有 `cordis.patch.yml`；
 - 包内有 `dsh.client` 设置界面，已有 `repository` 之外的常见清单字段（license、exports、icon、engines）。
 
-当前缺口是发布动作本身：**没有公开 GitHub 仓库、没有 npm 发布记录、没有提交收录 PR**。本机仓库没有配置 remote，也没有你的 GitHub 用户名，所以我没有替你虚构 `owner/repo`、提交 PR 或执行公开发布。
+当前缺口是发布动作本身：**尚未创建公开 GitHub 仓库、没有 npm 发布记录、没有提交收录 PR**。本地 Git 仓库已经初始化并提交，`repository` 已按 GitHub 用户名 `achen919` 和仓库名 `dsh-plugin-freljord-mumble` 配好；接下来只差登录 GitHub 与 npm，然后推送、发布并向上游提 PR。
 
-补充：2026-12-31 查询 npm registry 时 `dsh-plugin-freljord-mumble` 返回 404，暂未见同名包；最终能否注册以你实际 `npm publish` 时为准。
+补充：2026-12-31 查询官方 npm registry 与 npmmirror 时 `dsh-plugin-freljord-mumble` 均返回 404，暂未见同名包；最终能否注册以实际 `npm publish` 时为准。
 
 ## 渠道关系
 
